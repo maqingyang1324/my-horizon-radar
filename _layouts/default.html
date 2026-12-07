@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% assign is_issue = false %}
+  {% if page.date %}{% assign is_issue = true %}{% endif %}
+  <title>{% if is_issue %}{{ page.date | date: "%Y-%m-%d" }} 每日情报内参 · {{ site.title }}{% elsif page.title and page.title != "首页" %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.description }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%231C1B18%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22%23FAF8F3%22 font-family=%22Georgia,serif%22>慢</text></svg>">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} RSS" href="{{ '/feed-zh.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/horizon.css' | relative_url }}?v=20261207">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('sb-theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
+  <script src="{{ '/assets/js/horizon.js' | relative_url }}?v=20261207" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">慢</span>
+        <span class="brand-text">
+          <span class="brand-name">{{ site.title }}</span>
+          <span class="brand-sub">SLOW BEAT · DAILY SIGNALS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} class="active"{% endif %}>首页</a>
+        <a href="{{ '/#archive' | relative_url }}">往期内参</a>
+        <a href="{{ '/about.html' | relative_url }}"{% if page.url contains 'about' %} class="active"{% endif %}>关于</a>
+        <a href="{{ '/feed-zh.xml' | relative_url }}" title="RSS 订阅">RSS</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换浅色/深色模式" title="切换浅色/深色模式">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    {% if is_issue %}
+    <article class="issue-article">
+      <div class="issue-topbar">
+        <a class="back-link" href="{{ '/' | relative_url }}">← 返回首页目录</a>
+        <span class="reading-meta" id="reading-time"></span>
+      </div>
+      <header class="issue-header">
+        <div class="issue-kicker">DAILY BRIEFING · ISSUE {{ page.date | date: "%Y.%m.%d" }}</div>
+        <h1 class="issue-title">{{ page.date | date: "%Y 年 %m 月 %d 日" }} · 每日情报内参</h1>
+        <p class="issue-note">由 AI 跨源采集、去重打分并联网补全背景与社区讨论，建议重点核对原文信源。</p>
+      </header>
+      <div class="main-content">
+        {{ content }}
+      </div>
+      <nav class="issue-pager" aria-label="期数切换">
+        <div>
+          {% if page.previous %}
+            <a class="pager-link" href="{{ page.previous.url | relative_url }}">
+              <span class="pager-label">← 上一期</span>
+              <span class="pager-date">{{ page.previous.date | date: "%Y-%m-%d" }} 每日内参</span>
+            </a>
+          {% endif %}
+        </div>
+        <div class="pager-right">
+          {% if page.next %}
+            <a class="pager-link" href="{{ page.next.url | relative_url }}">
+              <span class="pager-label">下一期 →</span>
+              <span class="pager-date">{{ page.next.date | date: "%Y-%m-%d" }} 每日内参</span>
+            </a>
+          {% endif %}
+        </div>
+      </nav>
+    </article>
+    {% else %}
+    <div class="main-content page-body">
+      {{ content }}
+    </div>
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ site.title }}</strong> · 慢半拍先生的公开情报与认知实验站
+      </div>
+      <div class="footer-meta">
+        <span>每日 07:00 自动更新</span>
+        <span>·</span>
+        <a href="{{ '/feed-zh.xml' | relative_url }}">RSS 订阅</a>
+        <span>·</span>
+        <a href="{{ '/about.html' | relative_url }}">方法论与说明</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
