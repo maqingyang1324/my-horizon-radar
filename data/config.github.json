@@ -192,7 +192,7 @@
     "imap_port": 993,
     "email_address": "${EMAIL_FROM}",
     "password_env": "EMAIL_PASSWORD",
-    "sender_name": "Horizon 每日情报内参"
+    "sender_name": "Horizon Daily"
   },
   "webhook": {
     "enabled": false,
