@@ -1,19 +1,35 @@
-theme: jekyll-theme-cayman
-title: 个人每日情报内参
-description: AI 驱动的科技、商业、科学前沿与宏观财经每日精选
+title: 慢半拍情报站
+description: 每天 5 分钟，穿过信息噪音，留住真正值得思考的信号
 baseurl: "/my-horizon-radar"
 url: "https://maqingyang1324.github.io"
+lang: zh-CN
 
 # Build settings
 markdown: kramdown
-future: true # Allow future posts to be published
+kramdown:
+  input: GFM
+  hard_wrap: false
+future: true
+
 plugins:
   - jekyll-feed
+
 feed:
   path: feed.xml
+
 exclude:
   - ".github"
   - "node_modules"
+  - "debug"
+  - "agent-skill.md"
+  - "chatgpt.md"
+  - "configuration.md"
+  - "extractors.md"
+  - "horizon-hub-design.md"
+  - "profiles.md"
+  - "scoring.md"
+  - "scrapers.md"
+  - "twitter-cookies.md"
 
 defaults:
   - scope:
